@@ -22,8 +22,6 @@ export default {
     glance: [
       ['Role', 'Mobile Engineer (Flutter, Kotlin, Swift)'],
       ['Based in', 'Ajman, UAE'],
-      ['Status', 'UAE residence visa and driving license'],
-      ['Notice', '1 week'],
       ['Languages', 'Arabic (native), English (fluent)'],
       ['Education', 'B.Sc. Software Engineering, Üsküdar University, 2025'],
     ],
