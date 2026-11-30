@@ -38,7 +38,7 @@ export default function Hero() {
               return (
                 <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="store-chip">
                   <Icon size={15} />
-                  <span>Corteksa on {c.work.linkLabels[l.type]}</span>
+                  <span>{c.hero.storeOn} {c.work.linkLabels[l.type]}</span>
                 </a>
               )
             })}

@@ -39,28 +39,28 @@ export const WORK = [
     ],
   },
   {
-    id: 'recallly',
-    visual: { type: 'app', icon: '/recallly_logo.png' },
-    stack: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Hilt', 'Room', 'Coroutines / Flow', 'whisper.cpp (JNI)', 'Gemini API'],
-    links: [{ type: 'play', url: STORE.recallly }],
-  },
-  {
     id: 'jobbot',
     visual: { type: 'telegram' },
     stack: ['Python', 'SQLite', 'Telegram Bot API', 'Gemini API', 'Claude API', 'Docker', 'GitHub Actions'],
     links: [{ type: 'github', url: 'https://github.com/7pak/job-alert-bot' }],
   },
   {
-    id: 'autoinvo',
-    visual: { type: 'app', icon: '/autoinvo/auto_invo_icon.png' },
-    stack: ['Flutter', 'Firebase', 'Camera OCR', 'PDF'],
-    links: [{ type: 'play', url: STORE.autoinvo }],
+    id: 'recallly',
+    visual: { type: 'app', icon: '/recallly_logo.png' },
+    stack: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Hilt', 'Room', 'Coroutines / Flow', 'whisper.cpp (JNI)', 'Gemini API'],
+    links: [{ type: 'play', url: STORE.recallly }],
   },
   {
     id: 'mwaqi3',
     visual: { type: 'app', icon: '/mawaqi3_logo.jpg' },
     stack: ['Flutter', 'BLoC', 'Google Maps', 'Arabic / English RTL'],
     links: [{ type: 'play', url: STORE.mwaqi3 }],
+  },
+  {
+    id: 'autoinvo',
+    visual: { type: 'app', icon: '/autoinvo/auto_invo_icon.png' },
+    stack: ['Flutter', 'Firebase', 'Camera OCR', 'PDF'],
+    links: [{ type: 'play', url: STORE.autoinvo }],
   },
 ]
 

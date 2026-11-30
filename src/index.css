@@ -383,9 +383,9 @@ img {
 }
 .hero h1 {
   margin-top: 10px;
-  font-size: clamp(38px, 6vw, 64px);
+  font-size: clamp(36px, 5.4vw, 58px);
   font-weight: 700;
-  max-width: 15ch;
+  max-width: 16ch;
 }
 html[lang='ar'] .hero h1 {
   max-width: 18ch;
@@ -919,7 +919,7 @@ html[lang='ar'] .case-block h4 {
 /* ---------- Rules ---------- */
 .rules {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .rule {
@@ -962,7 +962,12 @@ html[lang='ar'] .case-block h4 {
   padding-top: 12px;
   border-top: 1px dashed var(--line);
 }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
+  .rules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
   .rules {
     grid-template-columns: 1fr;
   }
@@ -993,6 +998,20 @@ html[lang='ar'] .case-block h4 {
   color: var(--muted);
   font-size: 14px;
   margin-top: 4px;
+}
+.job-kind {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.job-kind--free {
+  background: var(--bg-tint);
+  color: var(--ink-2);
 }
 .job h3 {
   font-size: 22px;

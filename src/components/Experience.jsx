@@ -10,6 +10,7 @@ function Job({ job }) {
       <div className="job-when">
         <p className="job-dates">{job.dates}</p>
         <p className="job-place">{job.place}</p>
+        {job.kind && <span className={`job-kind ${job.kind === 'Freelance' || job.kind === 'عمل حر' ? 'job-kind--free' : ''}`}>{job.kind}</span>}
       </div>
       <div className="job-what">
         <h3>

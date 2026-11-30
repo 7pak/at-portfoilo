@@ -1,6 +1,6 @@
 # abdalla-tawfig.vercel.app
 
-Personal portfolio of Abdalla Tawfig, Mobile Engineer (Flutter, Kotlin, Swift) in the UAE.
+Personal portfolio of Abdalla Tawfig, Software Engineer (mobile and AI) in the UAE.
 
 Built with React and Vite. English and Arabic (RTL), light and dark mode.
 
@@ -14,8 +14,8 @@ All copy lives in two files with the same shape:
 Links, store URLs, stacks and the order of case studies are in `src/content.js`.
 The CV served by the "Download CV" button is `public/at_software_resume.pdf`.
 
-Rules for the copy: only verifiable numbers, no em or en dashes, and nothing that
-can't be explained line by line in an interview (see the header of `src/content.js`).
+Rules for the copy: only verifiable numbers, no em or en dashes, no city (UAE only),
+and nothing that cannot be explained in an interview (see `src/content.js`).
 
 ## Run
 

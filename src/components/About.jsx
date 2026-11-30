@@ -26,10 +26,6 @@ export default function About() {
                   <dd>{v}</dd>
                 </div>
               ))}
-              <div className="skill-row skill-row--learning">
-                <dt>{a.learningLabel}</dt>
-                <dd>{a.learning}</dd>
-              </div>
             </dl>
           </div>
         </div>
