@@ -1,39 +1,38 @@
-import styles from './About.module.css'
-import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n/index.jsx'
+import { useInView } from '../hooks/useInView'
+import SectionHead from './SectionHead.jsx'
 
 export default function About() {
-  const header = useInView()
-  const text = useInView()
-  const photo = useInView()
-  const { t } = useI18n()
+  const { c } = useI18n()
+  const a = c.about
+  const [bodyRef, bodyCls] = useInView()
 
   return (
-    <section id="about" className={`section ${styles.section}`}>
+    <section id="about" className="section section--tint">
       <div className="container">
-        <div ref={header.ref} className={`${styles.titleRow} ${styles.reveal} ${header.inView ? styles.visible : ''}`}>
-          <span className={styles.sectionIndex}>{t('about.index')}</span>
-          <h2 className={styles.title}>{t('about.title')}</h2>
-          <span className={styles.line} aria-hidden="true" />
-        </div>
-
-        <div className={styles.grid}>
-          <div ref={text.ref} className={`${styles.content} ${styles.reveal} ${text.inView ? styles.visible : ''}`}>
-            <p>{t('about.p1')}</p>
-            <p>{t('about.p2')}</p>
-            <p>{t('about.p3')}</p>
+        <SectionHead eyebrow={a.eyebrow} title={a.title} />
+        <div ref={bodyRef} className={`about-grid ${bodyCls}`}>
+          <div className="about-text">
+            {a.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
-
-          <div ref={photo.ref} className={`${styles.reveal} ${photo.inView ? styles.visible : ''}`}>
-            <div className={styles.frame}>
-              <div className={styles.accentLayer} />
-              <div className={styles.imageLayer}>
-                <img src="/gradution_pic.jpg" alt="Graduation portrait of Abdalla Tawfig" loading="lazy" />
+          <div className="skills">
+            <h3>{a.skillsTitle}</h3>
+            <dl>
+              {a.skills.map(([k, v]) => (
+                <div key={k} className="skill-row">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+              <div className="skill-row skill-row--learning">
+                <dt>{a.learningLabel}</dt>
+                <dd>{a.learning}</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
-
       </div>
     </section>
   )

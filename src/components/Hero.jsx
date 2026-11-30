@@ -1,39 +1,82 @@
-import styles from './Hero.module.css'
-import { useTypedText } from '../hooks/useTypedText'
+import { ArrowDown, Download } from 'lucide-react'
 import { useI18n } from '../i18n/index.jsx'
+import { LINKS, WORK } from '../content.js'
+import { LINK_ICONS } from './linkIcons.js'
+
+const corteksaLinks = WORK.find((w) => w.id === 'corteksa').links
 
 export default function Hero() {
-  const { t } = useI18n()
-  const typed = useTypedText(t('hero.roles'))
+  const { c } = useI18n()
+  const h = c.hero
 
   return (
-    <section id="home" className={`section ${styles.hero} ${styles.bgShapes}`}>
-      <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.copy}>
-            <p className={`${styles.greeting} ${styles.fadeUp}`}>{t('hero.greeting')}</p>
-            <h1 className={`${styles.name} ${styles.fadeUp}`}>{t('hero.name')}</h1>
-            <p className={`${styles.typed} ${styles.fadeUp}`}>{typed}</p>
-            <p className={`${styles.tagline} ${styles.fadeUp}`}>
-              {t('hero.tagline')}
-            </p>
-            <div className={`${styles.actions} ${styles.fadeUp}`}>
-              <a className="btn btn-cta" href="#projects">{t('hero.ctas.work')}</a>
-              <a className="btn btn-outline" href="#contact">{t('hero.ctas.contact')}</a>
-            </div>
+    <section id="top" className="hero">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <p className="status">
+            <span className="status-dot" aria-hidden="true" />
+            {h.status}
+          </p>
+          <p className="kicker">{h.kicker}</p>
+          <h1>{h.title}</h1>
+          <p className="lead">{h.lead}</p>
+
+          <div className="hero-actions">
+            <a className="btn btn--primary" href="#work">
+              {h.ctaWork}
+              <ArrowDown size={16} />
+            </a>
+            <a className="btn btn--ghost" href={LINKS.cv} target="_blank" rel="noopener">
+              <Download size={16} />
+              {h.ctaCv}
+            </a>
           </div>
-          <div className={`${styles.photoWrap} ${styles.fadeUp}`}>
-            <div className={styles.photo}>
-              <img
-                src="/professional_linkedin.jpg"
-                alt="Portrait of Abdalla Tawfig"
-                width="720"
-                height="900"
-                fetchPriority="high"
-              />
-            </div>
+
+          <div className="hero-stores" dir="ltr">
+            {corteksaLinks.map((l) => {
+              const Icon = LINK_ICONS[l.type]
+              return (
+                <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="store-chip">
+                  <Icon size={15} />
+                  <span>Corteksa on {c.work.linkLabels[l.type]}</span>
+                </a>
+              )
+            })}
           </div>
         </div>
+
+        <aside className="glance" aria-label={h.glanceTitle}>
+          <div className="glance-top">
+            <img
+              src="/professional_linkedin.jpg"
+              alt={h.photoAlt}
+              width="720"
+              height="900"
+              fetchPriority="high"
+              className="glance-photo"
+            />
+            <p className="glance-title">{h.glanceTitle}</p>
+          </div>
+          <dl className="glance-list">
+            {h.glance.map(([k, v]) => (
+              <div key={k} className="glance-row">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+
+      <div className="container">
+        <ul className="proof">
+          {h.proof.map(([n, label]) => (
+            <li key={label}>
+              <span className="proof-num" dir="ltr">{n}</span>
+              <span className="proof-label">{label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

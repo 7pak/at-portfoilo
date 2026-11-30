@@ -1,52 +1,28 @@
-import './App.css'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import SocialBar from './components/SocialBar'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import ScrollTopButton from './components/ScrollTopButton'
-import Loader from './components/Loader'
-import CursorDot from './components/CursorDot'
-import React, { useEffect, useState } from 'react'
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import Work from './components/Work.jsx'
+import Thinking from './components/Thinking.jsx'
+import Experience from './components/Experience.jsx'
+import About from './components/About.jsx'
+import Contact from './components/Contact.jsx'
+import Footer from './components/Footer.jsx'
 
-function App() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const onReady = () => {
-      // Small delay for a smoother transition feel
-      setTimeout(() => setLoading(false), 500)
-    }
-    if (document.readyState === 'complete') onReady()
-    else window.addEventListener('load', onReady, { once: true })
-    return () => window.removeEventListener('load', onReady)
-  }, [])
+export default function App() {
   return (
     <>
-      <Loader hidden={!loading} />
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
       <Header />
-      <SocialBar />
       <main>
         <Hero />
+        <Work />
+        <Thinking />
+        <Experience />
         <About />
-        <section id="experience" className="section">
-          <Experience />
-        </section>
-        <section id="projects" className="section">
-          <Projects />
-        </section>
-        <Skills />
         <Contact />
       </main>
       <Footer />
-      <ScrollTopButton />
-      <CursorDot />
     </>
   )
 }
-
-export default App

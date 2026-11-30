@@ -1,69 +1,61 @@
-import styles from './Header.module.css'
-import React, { useEffect, useState } from 'react'
-import { useScrollSpy } from '../hooks/useScrollSpy'
-import { Menu } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Download, Menu, X } from 'lucide-react'
 import { useI18n } from '../i18n/index.jsx'
+import { LINKS } from '../content.js'
 
-const navItems = [
-  { key: 'about', href: '#about' },
-  { key: 'experience', href: '#experience' },
-  { key: 'projects', href: '#projects' },
-  { key: 'skills', href: '#skills' },
-  { key: 'contact', href: '#contact' },
-]
+const NAV = ['work', 'thinking', 'experience', 'about', 'contact']
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { c, lang, setLang } = useI18n()
+  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const activeId = useScrollSpy(['#home','#about','#experience','#projects','#skills','#contact'], 80)
-  const { t, lang, setLang } = useI18n()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const onNavClick = (e, href) => {
-    e.preventDefault()
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    setMenuOpen(false)
-  }
-
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-      <div className="container">
-        <div className={styles.inner}>
-          <a href="#home" className={styles.logo} aria-label="AT Software">AT</a>
-          <button className={styles.menuBtn} onClick={() => setMenuOpen((v) => !v)} aria-label="Toggle menu">
-            <Menu size={20} />
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="container header-row">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">AT</span>
+          <span className="brand-name">{lang === 'ar' ? 'عبدالله توفيق' : 'Abdalla Tawfig'}</span>
+        </a>
+
+        <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
+          {NAV.map((key) => (
+            <a key={key} href={`#${key}`} onClick={() => setOpen(false)}>
+              {c.nav[key]}
+            </a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <button
+            type="button"
+            className="lang-btn"
+            onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+            aria-label={c.meta.switchLabel}
+            lang={lang === 'ar' ? 'en' : 'ar'}
+          >
+            {c.meta.switchTo}
           </button>
-          <nav className={`${styles.nav} ${menuOpen ? styles.open : ''}`}>
-            {navItems.map((i) => (
-              <a
-                key={i.href}
-                href={i.href}
-                onClick={(e) => onNavClick(e, i.href)}
-                aria-current={activeId === i.href ? 'page' : undefined}
-                className={activeId === i.href ? styles.active : ''}
-              >
-                {t(`nav.${i.key}`)}
-              </a>
-            ))}
-          </nav>
-          <div className={styles.actionsRow}>
-            <button
-              className={styles.langBtn}
-              onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              aria-label={lang === 'ar' ? 'Switch to English' : 'Switch to Arabic'}
-              title={lang === 'ar' ? 'Switch to English' : 'Switch to Arabic'}
-            >
-              {lang === 'ar' ? 'EN' : 'AR'}
-            </button>
-            <a className={`btn ${styles.resume}`} href="/at_software_resume.pdf" target="_blank" rel="noopener">{t('nav.resume')}</a>
-          </div>
+          <a className="btn btn--primary btn--sm cv-btn" href={LINKS.cv} target="_blank" rel="noopener">
+            <Download size={15} />
+            <span>{c.nav.cv}</span>
+          </a>
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={c.nav.menu}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
     </header>

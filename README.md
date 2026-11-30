@@ -1,16 +1,29 @@
-# React + Vite
+# abdalla-tawfig.vercel.app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Abdalla Tawfig, Mobile Engineer (Flutter, Kotlin, Swift) in Ajman, UAE.
 
-Currently, two official plugins are available:
+Built with React and Vite. English and Arabic (RTL), light and dark mode.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Edit the content
 
-## React Compiler
+All copy lives in two files with the same shape:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/copy.en.js`: English
+- `src/copy.ar.js`: Arabic
 
-## Expanding the ESLint configuration
+Links, store URLs, stacks and the order of case studies are in `src/content.js`.
+The CV served by the "Download CV" button is `public/at_software_resume.pdf`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Rules for the copy: only verifiable numbers, no em or en dashes, and nothing that
+can't be explained line by line in an interview (see the header of `src/content.js`).
+
+## Run
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build to dist/
+npm run lint
+```
+
+Pushing to `main` deploys to Vercel.

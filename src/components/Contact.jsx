@@ -1,57 +1,52 @@
-import React from 'react'
-import styles from './Contact.module.css'
-import { useInView } from '../hooks/useInView'
-import { Mail, Github, Linkedin, Twitter, ArrowRight, MessageCircle } from 'lucide-react'
+import { Github, Linkedin, Mail, MessageCircle, Phone } from 'lucide-react'
 import { useI18n } from '../i18n/index.jsx'
-const EMAIL = 'abdella.tawfig@gmail.com'
-const WHATSAPP_NUMBER = '+971 551609926'
-const WHATSAPP_URL = 'https://wa.me/971551609926'
-export default function Contact() {
-  const header = useInView({ threshold: 0.12 })
-  const content = useInView({ threshold: 0.1 })
-  const { t } = useI18n()
+import { LINKS } from '../content.js'
+import { useInView } from '../hooks/useInView'
 
-  const socialLinks = [
-    { Icon: Github, href: 'https://github.com/7pak', label: t('contact.labels.github') },
-    { Icon: Linkedin, href: 'https://www.linkedin.com/in/abdella-tawfig', label: t('contact.labels.linkedin') },
-  ]
+export default function Contact() {
+  const { c } = useI18n()
+  const k = c.contact
+  const [revealRef, revealCls] = useInView()
 
   return (
-    <section id="contact" className={styles.section}>
+    <section id="contact" className="section">
       <div className="container">
-        <div ref={header.ref} className={`${styles.header} ${styles.reveal} ${header.inView ? styles.revealed : ''}`}>
-          <span className={styles.index}>{t('contact.index')}</span>
-          <h2 className={styles.title}>{t('contact.title')}</h2>
-          <span className={styles.line} aria-hidden="true" />
-        </div>
-
-        <div ref={content.ref} className={`${styles.content} ${styles.reveal} ${content.inView ? styles.revealed : ''}`}>
-          <h3 className={styles.heroTitle}>{t('contact.heroTitle')}</h3>
-          <p className={styles.subtitle}>{t('contact.subtitle')}</p>
-          <div className={styles.ctaRow}>
-            <a className={styles.ctaButton} href={`mailto:${EMAIL}`} aria-label={t('contact.aria.sendEmail')}>
-              <Mail size={18} /> {t('contact.ctas.sayHello')} <ArrowRight size={18} />
+        <div ref={revealRef} className={`contact-card ${revealCls}`}>
+          <p className="eyebrow">{k.eyebrow}</p>
+          <h2>{k.title}</h2>
+          <p className="contact-body">{k.body}</p>
+          <div className="contact-actions">
+            <a className="btn btn--primary" href={`mailto:${LINKS.email}`}>
+              <Mail size={16} />
+              {k.email}
             </a>
-            <a className={styles.ctaButton} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label={t('contact.aria.whatsapp')}>
-              <MessageCircle size={18} /> {t('contact.ctas.whatsapp')} <ArrowRight size={18} />
+            <a className="btn btn--ghost" href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={16} />
+              {k.whatsapp}
             </a>
           </div>
-          <div className={styles.methods}>
-            <div>
-              {t('contact.methods.orEmail')} <a className={styles.emailLink} href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </div>
-            <div>
-              {t('contact.methods.orWhatsApp')} <a className={styles.emailLink} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER}</a>
-            </div>
-            <div>{t('contact.methods.orFindMeOn')}</div>
-            <div className={styles.socialRow}>
-              {socialLinks.map(({ Icon, href, label }) => (
-                <a key={label} className={styles.iconLink} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                  <Icon size={18} />
-                </a>
-              ))}
-            </div>
-          </div>
+          <ul className="contact-lines" dir="ltr">
+            <li>
+              <Mail size={15} aria-hidden="true" />
+              <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+            </li>
+            <li>
+              <Phone size={15} aria-hidden="true" />
+              <a href={`tel:${LINKS.phone.replace(/\s/g, '')}`}>{LINKS.phone}</a>
+            </li>
+            <li>
+              <Linkedin size={15} aria-hidden="true" />
+              <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/abdella-tawfig
+              </a>
+            </li>
+            <li>
+              <Github size={15} aria-hidden="true" />
+              <a href={LINKS.github} target="_blank" rel="noopener noreferrer">
+                github.com/7pak
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

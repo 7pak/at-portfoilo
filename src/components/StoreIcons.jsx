@@ -1,7 +1,7 @@
 import React from 'react'
 
-/* Brand marks for the app stores. lucide-react ships no store icons — its
-   `Apple` glyph is the fruit — so these are the official logo paths. */
+/* Brand marks for the app stores. lucide-react ships no store icons (its
+   `Apple` glyph is the fruit), so these are the official logo paths. */
 
 export function GooglePlayIcon({ size = 18, ...props }) {
   return (
