@@ -12,7 +12,7 @@ export default {
   hero: {
     status: 'Open to software, mobile and AI engineering roles · Worldwide, on-site or remote',
     kicker: 'Abdalla Tawfig · Software Engineer · United Arab Emirates',
-    title: 'I build mobile apps and the AI inside them.',
+    title: 'I build mobile apps and AI-powered products.',
     lead:
       "Deep mobile experience (Flutter, plus native Kotlin and Swift) and hands-on AI engineering: LLM features with Claude and Gemini, on-device Whisper, and an open-source Python service I run daily. Today I'm the sole mobile engineer on Corteksa, a B2B CRM live on Google Play and the App Store.",
     ctaWork: 'See the work',
