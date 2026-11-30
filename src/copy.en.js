@@ -11,7 +11,7 @@ export default {
   },
   hero: {
     status: 'Open to mobile and software roles · GCC or remote · 1 week notice',
-    kicker: 'Abdalla Tawfig · Mobile Engineer · Ajman, UAE',
+    kicker: 'Abdalla Tawfig · Mobile Engineer · United Arab Emirates',
     title: 'I ship production apps end to end.',
     lead:
       "Flutter for the product, native Kotlin and Swift wherever Flutter can't reach, plus AI features and integrations. Today I'm the sole mobile engineer on Corteksa, a B2B CRM live on Google Play and the App Store.",
@@ -21,7 +21,7 @@ export default {
     glanceTitle: 'At a glance',
     glance: [
       ['Role', 'Mobile Engineer (Flutter, Kotlin, Swift)'],
-      ['Based in', 'Ajman, UAE'],
+      ['Based in', 'United Arab Emirates'],
       ['Languages', 'Arabic (native), English (fluent)'],
       ['Education', 'B.Sc. Software Engineering, Üsküdar University, 2025'],
     ],
@@ -185,7 +185,7 @@ export default {
     eyebrow: 'About',
     title: 'A bit more about me',
     paragraphs: [
-      "I'm Abdalla. I studied and started my career in Istanbul, and I now live in Ajman. I like building things people actually use, and I like owning them: on Corteksa that means everything from how the app is structured to the moment it ships. When something breaks, I want to know why.",
+      "I'm Abdalla. I studied and started my career in Istanbul, and I now live in the UAE. I like building things people actually use, and I like owning them: on Corteksa that means everything from how the app is structured to the moment it ships. When something breaks, I want to know why.",
       'I work in Arabic and English every day, and I build apps that way too. Corteksa was designed for right-to-left from the start, not flipped at the end.',
       "Lately AI has taken a big part of my curiosity. I like putting different models against the same problem and seeing which one actually holds up, not which one looks best in a demo. What interests me is whether a model fixes a real problem once it's in people's hands.",
     ],

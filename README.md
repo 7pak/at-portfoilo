@@ -1,6 +1,6 @@
 # abdalla-tawfig.vercel.app
 
-Personal portfolio of Abdalla Tawfig, Mobile Engineer (Flutter, Kotlin, Swift) in Ajman, UAE.
+Personal portfolio of Abdalla Tawfig, Mobile Engineer (Flutter, Kotlin, Swift) in the UAE.
 
 Built with React and Vite. English and Arabic (RTL), light and dark mode.
 
