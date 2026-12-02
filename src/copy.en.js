@@ -153,8 +153,8 @@ export default {
       },
       {
         title: 'Ship often, without fear.',
-        body: 'Thousands of tests and one release workflow mean a fix can reach both stores the same day.',
-        proof: '43 Corteksa releases, 4,000+ tests',
+        body: 'On Corteksa, thousands of tests and one release workflow mean a fix can reach both stores the same day.',
+        proof: 'Corteksa: 43 releases, 4,000+ automated tests',
       },
     ],
   },
